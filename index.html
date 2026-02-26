@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>What Do You Think About Me?</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffe5ec, #fff3e6);
+      padding: 20px;
+    }
+    h1 {
+      color: #ff6f61;
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    input, select {
+      padding: 12px;
+      margin: 10px 0;
+      width: 80%;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ffb3a7;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #ff6f61;
+      box-shadow: 0 0 5px #ff6f61;
+    }
+    button {
+      padding: 12px 25px;
+      background: #ff6f61;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: transform 0.2s, background 0.3s;
+    }
+    button:hover {
+      background: #ff4c3b;
+      transform: scale(1.05);
+    }
+    #result {
+      margin-top: 25px;
+      font-size: 20px;
+      color: #ff6f61;
+      font-weight: bold;
+      min-height: 30px;
+    }
+    .question {
+      font-size: 18px;
+      margin-top: 15px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 What Do You Think About Me?</h1>
+
+  <input type="text" id="name" placeholder="Your Name"><br>
+
+  <p class="question">1. How kind do you think I am? (1–5) 🌟</p>
+  <select id="kindness">
+    <option value="1">1</option><option value="2">2</option>
+    <option value="3">3</option><option value="4">4</option>
+    <option value="5">5</option>
+  </select><br>
+
+  <p class="question">2. Your favorite quality of me ✨</p>
+  <input type="text" id="quality" placeholder="e.g., honesty, humor"><br>
+
+  <p class="question">3. Describe me in one word 💖</p>
+  <input type="text" id="word" placeholder="e.g., awesome"><br>
+
+  <button onclick="submitForm()">Submit</button>
+
+  <p id="result"></p>
+
+  <script>
+    const sheetURL = "https://script.google.com/macros/s/AKfycbzns3B7Ttmvylzg_Rb7LI0hm-nGHox_JPLLuh7t9X4-hYgIpjrv9mz-GjZh3Mzt3iyV3w/exec"; // replace with your deployed URL
+
+    function submitForm() {
+      const data = {
+        name: document.getElementById('name').value,
+        kindness: document.getElementById('kindness').value,
+        quality: document.getElementById('quality').value,
+        word: document.getElementById('word').value
+      };
+
+      fetch(sheetURL, {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" }
+      })
+      .then(response => response.text())
+      .then(res => {
+        document.getElementById('result').innerHTML = "🎉 Thanks for sharing! Your answers are saved.";
+        document.getElementById('name').value = "";
+        document.getElementById('quality').value = "";
+        document.getElementById('word').value = "";
+      })
+      .catch(err => {
+        document.getElementById('result').innerHTML = "⚠ Oops! Something went wrong.";
+        console.log(err);
+      });
+    }
+  </script>
+</body>
+</html>
